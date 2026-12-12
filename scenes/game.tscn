@@ -1,0 +1,105 @@
+[gd_scene format=3 uid="uid://bkctw4ad8edrr"]
+
+[ext_resource type="PackedScene" uid="uid://blq752tmwrxb3" path="res://scenes/player.tscn" id="1_uwrxv"]
+[ext_resource type="Texture2D" uid="uid://3dkb1agh1fwk" path="res://textures/tie.png" id="2_yqjtg"]
+[ext_resource type="PackedScene" uid="uid://3pteg6s7w1yj" path="res://scenes/fueltank.tscn" id="3_lnu2h"]
+[ext_resource type="PackedScene" uid="uid://df5lyynhvu2wb" path="res://scenes/wall.tscn" id="4_lbhrr"]
+[ext_resource type="PackedScene" uid="uid://cl1mofcikd667" path="res://scenes/SlowWall.tscn" id="5_iywne"]
+[ext_resource type="PackedScene" uid="uid://b45ksn51xdqvk" path="res://scenes/infinite_fuel.tscn" id="6_p57ef"]
+[ext_resource type="PackedScene" uid="uid://d144u57dwfl54" path="res://scenes/main_menu.tscn" id="7_u5sy4"]
+[ext_resource type="PackedScene" uid="uid://du24voy6sis5h" path="res://scenes/death_screen.tscn" id="8_gee14"]
+[ext_resource type="AudioStream" uid="uid://dt0elw7honogh" path="res://sounds/carnkmainmusic.wav" id="9_0tnpc"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_yqjtg"]
+sky_top_color = Color(0.34201905, 0.6222578, 0.74476224, 1)
+sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+ground_bottom_color = Color(0.26809826, 0.5134592, 0.17360452, 1)
+ground_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+
+[sub_resource type="Sky" id="Sky_lnu2h"]
+sky_material = SubResource("ProceduralSkyMaterial_yqjtg")
+
+[sub_resource type="Environment" id="Environment_lbhrr"]
+background_mode = 2
+sky = SubResource("Sky_lnu2h")
+fog_enabled = true
+fog_light_color = Color(0.4727773, 0.5872982, 0.45873016, 1)
+fog_light_energy = 0.34
+fog_aerial_perspective = 0.505
+fog_sky_affect = 0.112
+volumetric_fog_density = 0.1119
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_jjm4y"]
+albedo_texture = ExtResource("2_yqjtg")
+uv1_scale = Vector3(0.25, 0.25, 0.25)
+uv1_offset = Vector3(0.5, 0, 0)
+uv1_triplanar = true
+texture_filter = 0
+
+[node name="game" type="Node3D" unique_id=1742664606]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1350230218]
+environment = SubResource("Environment_lbhrr")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=598779754]
+transform = Transform3D(-0.8660254, -0.43301278, 0.25, 0, 0.49999997, 0.86602545, -0.50000006, 0.75, -0.43301266, 0, 0, 0)
+shadow_enabled = true
+
+[node name="player" parent="." unique_id=2092054875 instance=ExtResource("1_uwrxv")]
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 0, 0, 0)
+
+[node name="CSGBox3D" type="CSGBox3D" parent="." unique_id=418436614]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.685, 52.701)
+use_collision = true
+size = Vector3(6.1466675, 1, 112.71243)
+material = SubResource("StandardMaterial3D_jjm4y")
+
+[node name="CSGBox3D2" type="CSGBox3D" parent="." unique_id=470034890]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.685, 164.701)
+use_collision = true
+size = Vector3(6.1466675, 1, 112.71243)
+material = SubResource("StandardMaterial3D_jjm4y")
+
+[node name="fueltank" parent="." unique_id=1263732969 instance=ExtResource("3_lnu2h")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.328, 79.952)
+
+[node name="fastwall" parent="." unique_id=1758433679 instance=ExtResource("4_lbhrr")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.085, 104.283)
+
+[node name="slowWall1" parent="." unique_id=1743503045 instance=ExtResource("5_iywne")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.089, 299.273)
+
+[node name="slowWall2" parent="." unique_id=593538984 instance=ExtResource("5_iywne")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.085, 582.35)
+
+[node name="slowWall3" parent="." unique_id=461163312 instance=ExtResource("5_iywne")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 3000)
+
+[node name="infiniteFuel" parent="." unique_id=1039527294 instance=ExtResource("6_p57ef")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.151321, 0, -9.200425)
+visible = false
+
+[node name="main menu" parent="." unique_id=256642658 instance=ExtResource("7_u5sy4")]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 0.0
+offset_bottom = 0.0
+
+[node name="death screen" parent="." unique_id=178264765 instance=ExtResource("8_gee14")]
+visible = false
+
+[node name="StaticBody3D" parent="." unique_id=311922963 instance=ExtResource("5_iywne")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.08, 7000)
+
+[node name="wall" parent="." unique_id=430675245 instance=ExtResource("4_lbhrr")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.08, 5000)
+
+[node name="Msuic" type="AudioStreamPlayer" parent="." unique_id=1547929971]
+stream = ExtResource("9_0tnpc")
+volume_db = -12.218
+autoplay = true

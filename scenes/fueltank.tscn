@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://3pteg6s7w1yj"]
+
+[ext_resource type="Script" uid="uid://6muvay3sgkbj" path="res://scripts/fueltank.gd" id="1_pirgb"]
+[ext_resource type="ArrayMesh" uid="uid://d0yf6ch7frpp" path="res://textures/Untitled.obj" id="2_8ec0y"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_jjm4y"]
+radius = 1.1926603
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_62vee"]
+shading_mode = 0
+albedo_color = Color(0.974255, 0.15628955, 0, 1)
+
+[node name="fueltank" type="Area3D" unique_id=1263732969]
+collision_layer = 2
+collision_mask = 2
+script = ExtResource("1_pirgb")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1778438248]
+shape = SubResource("SphereShape3D_jjm4y")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=622257032]
+mesh = ExtResource("2_8ec0y")
+surface_material_override/0 = SubResource("StandardMaterial3D_62vee")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

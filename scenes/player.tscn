@@ -1,0 +1,124 @@
+[gd_scene format=3 uid="uid://blq752tmwrxb3"]
+
+[ext_resource type="Script" uid="uid://b50h4caaw3w3l" path="res://scripts/player.gd" id="1_3vyb7"]
+[ext_resource type="ArrayMesh" uid="uid://cpg6bp74xlqkn" path="res://textures/steering wheel.obj" id="2_qlg0r"]
+[ext_resource type="ArrayMesh" uid="uid://df5arn0kw4rww" path="res://textures/car.obj" id="2_ur7pv"]
+[ext_resource type="FontFile" uid="uid://crrhrlwletoor" path="res://Weiholmir_regular.ttf" id="3_fjrip"]
+[ext_resource type="AudioStream" uid="uid://c4bhr7f27crtf" path="res://sounds/Knob.wav" id="3_qhqgy"]
+[ext_resource type="AudioStream" uid="uid://sog2cjft1yxe" path="res://sounds/powerUp.wav" id="4_dqkch"]
+[ext_resource type="AudioStream" uid="uid://dgocxctwo3hf1" path="res://sounds/loop_0.wav" id="5_qlg0r"]
+[ext_resource type="AudioStream" uid="uid://cix08r73ocuo2" path="res://sounds/pring.wav" id="6_tuyoq"]
+[ext_resource type="AudioStream" uid="uid://cx7fg3uj7njj4" path="res://sounds/explosion.wav" id="8_smehm"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_jjm4y"]
+size = Vector3(2.8876953, 3.1486511, 6.786865)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_qlg0r"]
+albedo_color = Color(0.8153528, 0.4348128, 5.7756904e-07, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_hrvev"]
+albedo_color = Color(0.23, 0.23, 0.23, 1)
+
+[node name="player" type="CharacterBody3D" unique_id=847089464]
+collision_layer = 2
+script = ExtResource("1_3vyb7")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1106230555]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.017089844, 0.16509128, 0.6454756)
+shape = SubResource("BoxShape3D_jjm4y")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=629824370]
+transform = Transform3D(0.64, 5.3765007e-08, 0, -5.5950576e-08, 0.615, 0, 0, 0, -0.68, 0, -0.5859113, 0.459795)
+mesh = ExtResource("2_ur7pv")
+surface_material_override/0 = SubResource("StandardMaterial3D_qlg0r")
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=719027412]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.754189, 0.06010437)
+current = true
+fov = 90.0
+
+[node name="knob" type="MeshInstance3D" parent="." unique_id=904931328]
+transform = Transform3D(0.11248782, -2.732494e-09, -0.13405778, -0.13405778, -5.8598517e-09, -0.11248782, -2.732494e-09, 0.175, -5.8598517e-09, 0, 0.47757113, -0.28750783)
+mesh = ExtResource("2_qlg0r")
+surface_material_override/0 = SubResource("StandardMaterial3D_hrvev")
+
+[node name="Label3D" type="Label3D" parent="." unique_id=341153998]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.0377975, 0.93695194, -1.2)
+texture_filter = 0
+text = "speed"
+font = ExtResource("3_fjrip")
+outline_size = 20
+
+[node name="fuellabel" type="Label3D" parent="." unique_id=1338059252]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.0307975, 1.1641214, -1.2)
+texture_filter = 0
+text = "fuel
+"
+font = ExtResource("3_fjrip")
+outline_size = 20
+width = 32.0
+
+[node name="pointsLabel" type="Label3D" parent="." unique_id=966260299]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.0307975, 1.4244378, -1.2)
+texture_filter = 0
+text = "points"
+font = ExtResource("3_fjrip")
+outline_size = 20
+
+[node name="timerlabel" type="Label3D" parent="." unique_id=2077569380]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.0347974, 1.6494001, -1.2)
+texture_filter = 0
+text = "powerUp
+"
+font = ExtResource("3_fjrip")
+outline_size = 20
+
+[node name="2x speed label" type="Label3D" parent="." unique_id=1775231557]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.03, 0.6707537, -1.2)
+texture_filter = 0
+text = "asdasdad"
+font = ExtResource("3_fjrip")
+outline_size = 20
+
+[node name="coinLabel" type="Label3D" parent="." unique_id=2132144951]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5281373, 0.61188966, -1.2982011)
+
+[node name="knobAudio" type="AudioStreamPlayer3D" parent="." unique_id=85102617]
+stream = ExtResource("3_qhqgy")
+pitch_scale = 1.5
+
+[node name="wallAudio" type="AudioStreamPlayer3D" parent="." unique_id=316025772]
+stream = ExtResource("4_dqkch")
+pitch_scale = 1.67
+
+[node name="carAudio" type="AudioStreamPlayer3D" parent="." unique_id=2085547851]
+stream = ExtResource("5_qlg0r")
+max_db = -19.673
+pitch_scale = 1.88
+
+[node name="powerupAudio" type="AudioStreamPlayer3D" parent="." unique_id=1853957514]
+stream = ExtResource("6_tuyoq")
+
+[node name="weaponAudio" type="AudioStreamPlayer3D" parent="." unique_id=1489588649]
+stream = ExtResource("8_smehm")
+
+[node name="Timer" type="Timer" parent="." unique_id=1580289614]
+wait_time = 15.0
+
+[node name="powerUpPos" type="Marker3D" parent="." unique_id=634817202]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.6, 0.45, -0.5)
+
+[node name="weaponRayCast" type="RayCast3D" parent="." unique_id=717681242]
+transform = Transform3D(83.29, 0, 0, 0, 83.24, 0, 0, 0, 1, 0, -0.07066727, 0)
+target_position = Vector3(0, 0, -140.22)
+
+[node name="2x speed timer" type="Timer" parent="." unique_id=232201286]
+wait_time = 20.0
+
+[node name="SpotLight3D" type="SpotLight3D" parent="." unique_id=1982281819]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0.6, 1, -0.45)
+spot_range = 1.086
+spot_angle = 28.584797
+
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
+[connection signal="timeout" from="2x speed timer" to="." method="_on_x_speed_timer_timeout"]

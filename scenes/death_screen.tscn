@@ -1,0 +1,85 @@
+[gd_scene format=3 uid="uid://du24voy6sis5h"]
+
+[ext_resource type="Script" uid="uid://bkkk8yj6ti81o" path="res://scripts/death_screen.gd" id="1_dwo6e"]
+[ext_resource type="FontFile" uid="uid://crrhrlwletoor" path="res://Weiholmir_regular.ttf" id="1_uyutr"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_jjm4y"]
+bg_color = Color(0, 0.34, 0.18133332, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_6mx4h"]
+bg_color = Color(0.40392157, 0.5882353, 0, 1)
+shadow_size = 6
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_3a3be"]
+bg_color = Color(0.35686275, 0.45882353, 0.13725491, 1)
+shadow_size = 6
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_yk363"]
+bg_color = Color(0.20784314, 0.3137255, 0, 1)
+shadow_size = 6
+
+[node name="death screen" type="Control" unique_id=178264765]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_dwo6e")
+
+[node name="Panel" type="Panel" parent="." unique_id=1146396378]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_jjm4y")
+
+[node name="Button" type="Button" parent="." unique_id=2110008708]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -140.75
+offset_top = -44.75
+offset_right = 140.75
+offset_bottom = 44.75
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("1_uyutr")
+theme_override_font_sizes/font_size = 35
+theme_override_styles/normal = SubResource("StyleBoxFlat_6mx4h")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_3a3be")
+theme_override_styles/hover = SubResource("StyleBoxFlat_yk363")
+text = "main menu"
+
+[node name="Label" type="Label" parent="." unique_id=463624770]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -92.0
+offset_top = 87.0
+offset_right = 92.0
+offset_bottom = 111.0
+grow_horizontal = 2
+theme_override_fonts/font = ExtResource("1_uyutr")
+text = "noo you died :("
+
+[node name="score label" type="Label" parent="." unique_id=1315577906]
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 110.0
+offset_top = -13.0
+offset_right = 157.0
+offset_bottom = 10.0
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("1_uyutr")
+text = "score:"
+
+[connection signal="pressed" from="Button" to="." method="_on_button_pressed"]

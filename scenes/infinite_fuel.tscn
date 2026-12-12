@@ -1,0 +1,106 @@
+[gd_scene format=3 uid="uid://b45ksn51xdqvk"]
+
+[ext_resource type="Script" uid="uid://b5e7kxacvb44" path="res://scenes/infinite_fuel.gd" id="1_84a2c"]
+[ext_resource type="FontFile" uid="uid://crrhrlwletoor" path="res://Weiholmir_regular.ttf" id="2_2p8m7"]
+[ext_resource type="ArrayMesh" uid="uid://djuvodw4pivy1" path="res://textures/fueltank.obj" id="2_y8s0i"]
+[ext_resource type="ArrayMesh" uid="uid://boq2sc57vq4uu" path="res://textures/coin.obj" id="3_18fxy"]
+[ext_resource type="ArrayMesh" uid="uid://bnsaw5hvqh0mi" path="res://textures/weaponobj.obj" id="3_rmu1i"]
+[ext_resource type="Texture2D" uid="uid://djjvfwcbujsnu" path="res://textures/hassutexture.png" id="4_3kpdm"]
+[ext_resource type="ArrayMesh" uid="uid://cjgxgpwjxlwc8" path="res://textures/hammer.obj" id="4_ngulr"]
+[ext_resource type="ArrayMesh" uid="uid://c15cy5wco7c3p" path="res://textures/coffee mug.obj" id="7_l7mdk"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_6mx4h"]
+shading_mode = 0
+albedo_color = Color(0, 0.049999714, 1, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_f0722"]
+albedo_color = Color(1, 0.52, 0.5760001, 1)
+albedo_texture = ExtResource("4_3kpdm")
+uv1_scale = Vector3(4.805, 4.805, 4.805)
+uv1_triplanar = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_gpdak"]
+albedo_color = Color(0.89, 0.77133334, 0, 1)
+metallic = 0.4
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_gjut8"]
+albedo_texture = ExtResource("4_3kpdm")
+uv1_scale = Vector3(3.155, 3.155, 3.155)
+uv1_triplanar = true
+texture_filter = 0
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_3kpdm"]
+albedo_color = Color(0.8702488, 0.7908179, 0.6487389, 1)
+
+[node name="infiniteFuel" type="Node3D" unique_id=1039527294 groups=["powerUp"]]
+script = ExtResource("1_84a2c")
+
+[node name="powerUpOne" type="MeshInstance3D" parent="." unique_id=976187935]
+transform = Transform3D(0.3, 0, 0, 0, 0.3, 0, 0, 0, 0.3, 0, 0, 0)
+visible = false
+mesh = ExtResource("2_y8s0i")
+surface_material_override/0 = SubResource("StandardMaterial3D_6mx4h")
+
+[node name="Label3D" type="Label3D" parent="powerUpOne" unique_id=1403658121]
+transform = Transform3D(4.08, 0, 0, 0, 4.08, 0, 0, 0, 4.08, 0, 1, 0)
+billboard = 1
+texture_filter = 0
+text = "3K fuel"
+font = ExtResource("2_2p8m7")
+font_size = 16
+
+[node name="powerUpTwo" type="MeshInstance3D" parent="." unique_id=86588579]
+transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, 0, 0, 0)
+mesh = ExtResource("4_ngulr")
+surface_material_override/0 = SubResource("StandardMaterial3D_f0722")
+
+[node name="Label3D" type="Label3D" parent="powerUpTwo" unique_id=1415244226]
+transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 0, 0.3, 0)
+billboard = 1
+texture_filter = 0
+text = "110 speed
+"
+font = ExtResource("2_2p8m7")
+font_size = 16
+
+[node name="powerUpThree" type="MeshInstance3D" parent="." unique_id=32564039]
+transform = Transform3D(0.605, 0, 0, 0, -2.644539e-08, 0.605, 0, -0.605, -2.644539e-08, 0, 0, 0)
+visible = false
+mesh = ExtResource("3_18fxy")
+surface_material_override/0 = SubResource("StandardMaterial3D_gpdak")
+
+[node name="Label3D" type="Label3D" parent="powerUpThree" unique_id=1761163315]
+transform = Transform3D(1.4, 0, 0, 0, 1.4, 0, 0, 0, 1.4, 0, 0, 0.4)
+billboard = 1
+texture_filter = 0
+text = "+100 points"
+font = ExtResource("2_2p8m7")
+font_size = 16
+
+[node name="powerUp4" type="MeshInstance3D" parent="." unique_id=1401046266]
+transform = Transform3D(-0.7, 0, 0, 0, 0.7, 0, 0, 0, -0.7, 0, 0, 0)
+visible = false
+mesh = ExtResource("3_rmu1i")
+surface_material_override/0 = SubResource("StandardMaterial3D_gjut8")
+
+[node name="Label3D" type="Label3D" parent="powerUp4" unique_id=314478670]
+transform = Transform3D(1.3, 0, 0, 0, 1.3, 0, 0, 0, 1.3, 0, 0.45, 0)
+billboard = 1
+texture_filter = 0
+text = "weapon"
+font = ExtResource("2_2p8m7")
+font_size = 16
+
+[node name="powerUp5" type="MeshInstance3D" parent="." unique_id=286116574]
+transform = Transform3D(0.35836798, 0, 0.9335804, 0, 1, 0, -0.9335804, 0, 0.35836798, 0, 0, 0)
+visible = false
+mesh = ExtResource("7_l7mdk")
+surface_material_override/0 = SubResource("StandardMaterial3D_3kpdm")
+
+[node name="Label3D" type="Label3D" parent="powerUp5" unique_id=2026697874]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.3, 0)
+billboard = 1
+texture_filter = 0
+text = "2x speed"
+font = ExtResource("2_2p8m7")
+font_size = 16

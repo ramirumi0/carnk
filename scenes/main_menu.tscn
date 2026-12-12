@@ -1,0 +1,146 @@
+[gd_scene format=3 uid="uid://d144u57dwfl54"]
+
+[ext_resource type="Script" uid="uid://d04nlwcsnsxqc" path="res://scripts/main_menu.gd" id="1_bqqt6"]
+[ext_resource type="Texture2D" uid="uid://bg4u3byr2pt0n" path="res://background.png" id="1_ekxnf"]
+[ext_resource type="FontFile" uid="uid://crrhrlwletoor" path="res://Weiholmir_regular.ttf" id="1_l6cm7"]
+[ext_resource type="Texture2D" uid="uid://cjefn2d60o5vc" path="res://textures/Xbutton.png" id="4_wu84c"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_jjm4y"]
+texture = ExtResource("1_ekxnf")
+modulate_color = Color(0.47788042, 0.47788012, 0.47787994, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_jjm4y"]
+bg_color = Color(0.40528572, 0.58829075, 1.92523e-07, 1)
+shadow_color = Color(0.06469653, 0.06469653, 0.06469653, 0.6)
+shadow_size = 6
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ekxnf"]
+bg_color = Color(0.35803336, 0.46, 0.13800001, 1)
+shadow_size = 6
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_l6cm7"]
+bg_color = Color(0.20727775, 0.31261465, 1.92523e-07, 1)
+shadow_size = 6
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_6mx4h"]
+bg_color = Color(0.09, 0.09, 0.09, 0.9529412)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[node name="main menu" type="Control" unique_id=256642658]
+layout_mode = 3
+anchors_preset = 0
+offset_left = 480.0
+offset_top = 270.0
+offset_right = 480.0
+offset_bottom = 270.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_bqqt6")
+
+[node name="Panel" type="Panel" parent="." unique_id=159650759]
+layout_mode = 1
+offset_left = -480.0
+offset_top = -270.0
+offset_right = 480.0
+offset_bottom = 270.0
+theme_override_styles/panel = SubResource("StyleBoxTexture_jjm4y")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=635974195]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -132.5
+offset_top = -93.0
+offset_right = 132.5
+offset_bottom = 106.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 12
+
+[node name="Playbutton" type="Button" parent="VBoxContainer" unique_id=1166393401]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_fonts/font = ExtResource("1_l6cm7")
+theme_override_font_sizes/font_size = 64
+theme_override_styles/normal = SubResource("StyleBoxFlat_jjm4y")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_ekxnf")
+theme_override_styles/hover = SubResource("StyleBoxFlat_l6cm7")
+text = "play"
+
+[node name="guideButton" type="Button" parent="VBoxContainer" unique_id=747008885]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_fonts/font = ExtResource("1_l6cm7")
+theme_override_font_sizes/font_size = 64
+theme_override_styles/normal = SubResource("StyleBoxFlat_jjm4y")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_ekxnf")
+theme_override_styles/hover = SubResource("StyleBoxFlat_l6cm7")
+text = "guide"
+
+[node name="Label" type="Label" parent="." unique_id=1228518603]
+modulate = Color(0.37413925, 0.37413928, 0.37413922, 1)
+layout_mode = 1
+offset_left = -480.0
+offset_top = 226.0
+offset_right = -295.0
+offset_bottom = 269.0
+theme_override_fonts/font = ExtResource("1_l6cm7")
+text = "Game made by 
+ramirumi"
+
+[node name="Label2" type="Label" parent="." unique_id=607678608]
+layout_mode = 1
+offset_left = -142.0
+offset_top = -207.0
+offset_right = 137.0
+offset_bottom = -143.0
+theme_override_fonts/font = ExtResource("1_l6cm7")
+theme_override_font_sizes/font_size = 63
+text = "carnk"
+
+[node name="guidePanel" type="Panel" parent="." unique_id=148273356]
+visible = false
+layout_mode = 0
+offset_left = -228.0
+offset_top = -209.0
+offset_right = 250.0
+offset_bottom = 189.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_6mx4h")
+
+[node name="guidelabel" type="Label" parent="guidePanel" unique_id=773559203]
+layout_mode = 0
+offset_left = 16.0
+offset_top = 102.0
+offset_right = 464.0
+offset_bottom = 372.0
+theme_override_fonts/font = ExtResource("1_l6cm7")
+theme_override_font_sizes/font_size = 18
+text = "use the SPACEBAR to speed up. 
+Use the SHIFT key to 
+slow down. You will get 
+powerups every 15 seconds. 
+press D to use them.
+You lose by running out of 
+fuel
+"
+
+[node name="Xbutton" type="Button" parent="guidePanel" unique_id=295370200]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -64.0
+offset_bottom = 63.0
+grow_horizontal = 0
+icon = ExtResource("4_wu84c")
+expand_icon = true
+
+[connection signal="pressed" from="VBoxContainer/Playbutton" to="." method="_on_playbutton_pressed"]
+[connection signal="pressed" from="VBoxContainer/guideButton" to="." method="_on_guide_button_pressed"]
+[connection signal="pressed" from="guidePanel/Xbutton" to="." method="_on_xbutton_pressed"]

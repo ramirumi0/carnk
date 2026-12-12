@@ -1,0 +1,66 @@
+[gd_scene format=3 uid="uid://df5lyynhvu2wb"]
+
+[ext_resource type="Script" uid="uid://dam38d77gmf6s" path="res://scripts/wall.gd" id="1_wykyb"]
+[ext_resource type="FontFile" uid="uid://crrhrlwletoor" path="res://Weiholmir_regular.ttf" id="2_2ktk7"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_jjm4y"]
+size = Vector3(2.4, 2.2, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_jjm4y"]
+size = Vector3(2.4, 2.2, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_yckb3"]
+albedo_color = Color(0.8786352, 0.00036560118, 0.8224143, 1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_6mx4h"]
+size = Vector3(6.3, 4.3, 2.4257445)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_3v2ag"]
+albedo_color = Color(0.8784314, 0, 0.8235294, 1)
+emission_enabled = true
+emission = Color(0.8784314, 0, 0.8235294, 1)
+emission_energy_multiplier = 1.74
+
+[sub_resource type="BoxMesh" id="BoxMesh_d2wvv"]
+material = SubResource("StandardMaterial3D_3v2ag")
+size = Vector3(0.4, 0.4, 0.4)
+
+[node name="wall" type="StaticBody3D" unique_id=430675245]
+script = ExtResource("1_wykyb")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=913118854]
+shape = SubResource("BoxShape3D_jjm4y")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1576754446]
+mesh = SubResource("BoxMesh_jjm4y")
+surface_material_override/0 = SubResource("StandardMaterial3D_yckb3")
+
+[node name="Area3D" type="Area3D" parent="." unique_id=1465449458]
+collision_layer = 2
+collision_mask = 2
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D" unique_id=612609339]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.033355683)
+shape = SubResource("BoxShape3D_6mx4h")
+
+[node name="Label3D" type="Label3D" parent="." unique_id=139449704]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.655265, 0)
+pixel_size = 0.02
+billboard = 1
+texture_filter = 0
+text = "go fast!!!"
+font = ExtResource("2_2ktk7")
+font_size = 64
+
+[node name="CPUParticles3D" type="CPUParticles3D" parent="." unique_id=629763651]
+amount = 14
+lifetime = 0.25
+speed_scale = 0.37
+randomness = 1.0
+lifetime_randomness = 0.39
+mesh = SubResource("BoxMesh_d2wvv")
+spread = 180.0
+gravity = Vector3(0, 0, 0)
+initial_velocity_max = 29.7
+
+[connection signal="body_entered" from="Area3D" to="." method="_on_area_3d_body_entered"]
